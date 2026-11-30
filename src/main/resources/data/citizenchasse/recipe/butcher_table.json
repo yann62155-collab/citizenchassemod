@@ -1,0 +1,4 @@
+{ "type": "minecraft:crafting_shaped", "category": "misc",
+  "pattern": ["SSS", "LIL", "L L"],
+  "key": { "S": { "tag": "minecraft:wooden_slabs" }, "L": { "tag": "minecraft:logs" }, "I": { "item": "minecraft:iron_ingot" } },
+  "result": { "id": "citizenchasse:butcher_table", "count": 1 } }

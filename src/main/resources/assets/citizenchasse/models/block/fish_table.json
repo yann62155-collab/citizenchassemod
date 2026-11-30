@@ -1,0 +1,9 @@
+{
+  "parent": "citizenchasse:block/butcher_table",
+  "textures": {
+    "particle": "citizenchasse:block/fish_table_side",
+    "top": "citizenchasse:block/fish_table_top",
+    "side": "citizenchasse:block/fish_table_side",
+    "leg": "citizenchasse:block/fish_table_leg"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "LCL",
+    "L L"
+  ],
+  "key": {
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "C": {
+      "tag": "minecraft:fishes"
+    }
+  },
+  "result": {
+    "id": "citizenchasse:fish_table",
+    "count": 1
+  }
+}
