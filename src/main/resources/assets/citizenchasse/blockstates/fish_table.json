@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "citizenchasse:block/fish_table"
+    },
+    "facing=east": {
+      "model": "citizenchasse:block/fish_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "citizenchasse:block/fish_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "citizenchasse:block/fish_table",
+      "y": 270
+    }
+  }
+}

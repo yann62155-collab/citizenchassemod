@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "citizenchasse:rod_holder_small"
+    },
+    {
+      "item": "citizenchasse:rod_holder_small"
+    }
+  ],
+  "result": {
+    "id": "citizenchasse:rod_holder_large",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "citizenchasse:raw_fish_fillet"
+    }
+  ],
+  "result": {
+    "id": "citizenchasse:fish_bait",
+    "count": 2
+  }
+}

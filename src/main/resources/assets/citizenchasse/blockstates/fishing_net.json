@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "citizenchasse:block/fishing_net"
+    },
+    "waterlogged=true": {
+      "model": "citizenchasse:block/fishing_net"
+    }
+  }
+}

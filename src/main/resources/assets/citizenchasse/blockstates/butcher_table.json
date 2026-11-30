@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "citizenchasse:block/butcher_table" },
+    "facing=east":  { "model": "citizenchasse:block/butcher_table", "y": 90 },
+    "facing=south": { "model": "citizenchasse:block/butcher_table", "y": 180 },
+    "facing=west":  { "model": "citizenchasse:block/butcher_table", "y": 270 }
+  }
+}
