@@ -36,6 +36,13 @@ public final class HuntConfig {
     public static final ModConfigSpec.IntValue TRAP_MIN_SECONDS;
     public static final ModConfigSpec.IntValue TRAP_MAX_SECONDS;
     public static final ModConfigSpec.IntValue TRAP_QUIET_RADIUS;
+    public static final ModConfigSpec.IntValue GRILL_BLEU;
+    public static final ModConfigSpec.IntValue GRILL_SAIGNANT;
+    public static final ModConfigSpec.IntValue GRILL_A_POINT;
+    public static final ModConfigSpec.IntValue GRILL_BIEN_CUIT;
+    public static final ModConfigSpec.IntValue GRILL_BURNT;
+    public static final ModConfigSpec.IntValue GRILL_WHITE;
+    public static final ModConfigSpec.IntValue OVEN_SECONDS;
     public static final ModConfigSpec.IntValue COD_FILLETS;
     public static final ModConfigSpec.IntValue SALMON_FILLETS;
     public static final ModConfigSpec.IntValue OTHER_FILLETS;
@@ -129,6 +136,19 @@ public final class HuntConfig {
                 .defineInRange("trapMaxSeconds", 300, 1, 100000);
         TRAP_QUIET_RADIUS = b.comment("Aucun joueur ne doit etre a moins de X blocs du piege pour qu'un lapin s'approche (0 = desactive)")
                 .defineInRange("trapQuietRadius", 6, 0, 64);
+        b.pop();
+
+        b.comment("Cuisson (grill a feu de bois et four a bois)").push("cooking");
+        GRILL_BLEU = b.comment("Grill : secondes avant qu'une viande rouge soit bleue")
+                .defineInRange("grillBleu", 15, 1, 3600);
+        GRILL_SAIGNANT = b.comment("Grill : secondes avant saignant").defineInRange("grillSaignant", 25, 1, 3600);
+        GRILL_A_POINT = b.comment("Grill : secondes avant a point").defineInRange("grillAPoint", 35, 1, 3600);
+        GRILL_BIEN_CUIT = b.comment("Grill : secondes avant bien cuit").defineInRange("grillBienCuit", 45, 1, 3600);
+        GRILL_BURNT = b.comment("Grill : secondes avant que la viande soit carbonisee").defineInRange("grillCarbonise", 65, 1, 3600);
+        GRILL_WHITE = b.comment("Grill : secondes pour cuire porc, poulet, lapin et filets de poisson")
+                .defineInRange("grillViandeBlanche", 30, 1, 3600);
+        OVEN_SECONDS = b.comment("Four a bois : secondes par passage (chaque passage avance la cuisson d'un cran)")
+                .defineInRange("fourSecondes", 10, 1, 3600);
         b.pop();
 
         SPEC = b.build();

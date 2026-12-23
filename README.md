@@ -57,6 +57,28 @@ La touche se change dans **Options > Commandes > Citizen Chasse**.
 - Les listes d'appâts sont des tags modifiables par datapack :
   `citizenchasse:fish_bait` et `citizenchasse:rabbit_bait`.
 
+## Cuisson de la viande
+
+- **Viandes rouges** (bœuf, mouton, gibier) : 4 cuissons, chacune avec son bonus.
+
+| Cuisson | Nourrit | Bonus |
+|---|---|---|
+| Bleu | 60 % | Force I (1 min) |
+| Saignant | 80 % | Vitesse I (1 min 30) |
+| À point | 100 % | Régénération I (10 s) |
+| Bien cuit | 90 % | Absorption I (2 min) |
+
+- **Porc, poulet, lapin** (et filets de poisson) : toujours bien cuits. Mangés crus : intoxication (poison + faim).
+- Le bœuf et le mouton ne se cuisent plus au four classique, au fumoir ni au feu de camp.
+
+**Grill à feu de bois** : on l'allume avec du bois (bûches, planches, dalles, bâtons, charbon de bois),
+on pose jusqu'à 4 morceaux de viande crue, et on les retire (clic droit sur le morceau) au bon moment.
+En visant un morceau, sa cuisson s'affiche au-dessus. Par défaut : bleu à 15 s, saignant à 25 s,
+à point à 35 s, bien cuit à 45 s, carbonisé à 65 s.
+
+**Four à bois** : se charge en bois. Chaque passage (10 s) avance la cuisson d'un cran :
+cru → bleu → saignant → à point → bien cuit. Les viandes blanches et les filets cuisent en un passage.
+
 ## Valeurs nutritives
 
 | Aliment | Barre de faim |
@@ -102,6 +124,8 @@ Fichier créé au premier lancement : `world/serverconfig/citizenchasse-server.t
 - `lifetimeMinutes` (30, 0 = jamais)
 - Pêche : `netUses` (64), `netMinSeconds`/`netMaxSeconds` (60/180), `netMinWater` (12),
   `rodMinSeconds`/`rodMaxSeconds` (40/120), `rodMinWater` (8), `codFillets` (2), `salmonFillets` (3), `otherFillets` (1)
+- Cuisson : `grillBleu` (15), `grillSaignant` (25), `grillAPoint` (35), `grillBienCuit` (45),
+  `grillCarbonise` (65), `grillViandeBlanche` (30), `fourSecondes` (10)
 - Piège : `trapUses` (32), `trapMinSeconds`/`trapMaxSeconds` (120/300), `trapQuietRadius` (6, 0 = désactivé)
 
 ## Recettes
@@ -115,6 +139,8 @@ Fichier créé au premier lancement : `world/serverconfig/citizenchasse-server.t
 - **Support de canne (4 places)** : 2 supports de 2 places (sans forme).
 - **Piège à lapin** : bâton, barreaux de fer, bâton en haut ; bâton, vide, bâton au milieu ; 3 dalles de bois en bas.
 - **Appât à poisson** : 1 abats (sans forme) = 4 appâts.
+- **Grill à feu de bois** : 3 barreaux de fer en haut ; pierre, vide, pierre au milieu ; 3 pierres en bas.
+- **Four à bois** : 8 blocs de briques en anneau (centre vide).
 
 ## Compiler
 
@@ -124,4 +150,4 @@ Sur un PC avec Java 21 (Temurin) :
 gradlew build
 ```
 
-Le JAR sort dans `build/libs/citizenchasse-1.2.0.jar`. Tester en local : `gradlew runClient`.
+Le JAR sort dans `build/libs/citizenchasse-1.3.0.jar`. Tester en local : `gradlew runClient`.

@@ -29,11 +29,13 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModRegistry.BUTCHER_TABLE_BE.get(), ButcherTableRenderer::new);
         event.registerBlockEntityRenderer(ModRegistry.ROD_HOLDER_BE.get(), RodHolderRenderer::new);
         event.registerBlockEntityRenderer(ModRegistry.FISH_TABLE_BE.get(), FishTableRenderer::new);
+        event.registerBlockEntityRenderer(ModRegistry.WOOD_GRILL_BE.get(), WoodGrillRenderer::new);
     }
 
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModRegistry.FISHING_MENU.get(), FishingScreen::new);
+        event.register(ModRegistry.WOOD_OVEN_MENU.get(), WoodOvenScreen::new);
     }
 
     private ClientSetup() {}

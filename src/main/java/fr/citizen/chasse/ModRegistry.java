@@ -3,6 +3,11 @@ package fr.citizen.chasse;
 import com.mojang.serialization.Codec;
 import fr.citizen.chasse.block.ButcherTableBlock;
 import fr.citizen.chasse.block.ButcherTableBlockEntity;
+import fr.citizen.chasse.cooking.WoodGrillBlock;
+import fr.citizen.chasse.cooking.WoodGrillBlockEntity;
+import fr.citizen.chasse.cooking.WoodOvenBlock;
+import fr.citizen.chasse.cooking.WoodOvenBlockEntity;
+import fr.citizen.chasse.cooking.WoodOvenMenu;
 import fr.citizen.chasse.data.CarcassData;
 import fr.citizen.chasse.entity.CarcassEntity;
 import fr.citizen.chasse.fishing.FilletKnifeItem;
@@ -141,6 +146,41 @@ public final class ModRegistry {
 
     public static final DeferredItem<Item> FISH_BAIT = ITEMS.register("fish_bait",
             () -> new Item(new Item.Properties()));
+
+    // ---- Cuisson
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> DONENESS = COMPONENTS.register("doneness",
+            () -> DataComponentType.<Integer>builder()
+                    .persistent(Codec.INT)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT)
+                    .build());
+
+    public static final TagKey<Item> WOOD_FUEL_TAG = TagKey.create(Registries.ITEM, CitizenChasse.id("wood_fuel"));
+
+    public static final DeferredBlock<WoodGrillBlock> WOOD_GRILL = BLOCKS.register("wood_grill",
+            () -> new WoodGrillBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE).strength(2.0f).sound(SoundType.STONE).noOcclusion()
+                    .lightLevel(state -> state.getValue(WoodGrillBlock.LIT) ? 13 : 0)));
+    public static final DeferredItem<BlockItem> WOOD_GRILL_ITEM = ITEMS.registerSimpleBlockItem("wood_grill", WOOD_GRILL);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WoodGrillBlockEntity>> WOOD_GRILL_BE =
+            BLOCK_ENTITIES.register("wood_grill",
+                    () -> BlockEntityType.Builder.of(WoodGrillBlockEntity::new, WOOD_GRILL.get()).build(null));
+
+    public static final DeferredBlock<WoodOvenBlock> WOOD_OVEN = BLOCKS.register("wood_oven",
+            () -> new WoodOvenBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED).strength(3.0f).sound(SoundType.STONE)
+                    .lightLevel(state -> state.getValue(WoodOvenBlock.LIT) ? 12 : 0)));
+    public static final DeferredItem<BlockItem> WOOD_OVEN_ITEM = ITEMS.registerSimpleBlockItem("wood_oven", WOOD_OVEN);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WoodOvenBlockEntity>> WOOD_OVEN_BE =
+            BLOCK_ENTITIES.register("wood_oven",
+                    () -> BlockEntityType.Builder.of(WoodOvenBlockEntity::new, WOOD_OVEN.get()).build(null));
+    public static final DeferredHolder<MenuType<?>, MenuType<WoodOvenMenu>> WOOD_OVEN_MENU = MENUS.register("wood_oven",
+            () -> IMenuTypeExtension.create(WoodOvenMenu::fromNetwork));
+
+    public static final DeferredItem<Item> BURNT_MEAT = ITEMS.register("burnt_meat",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder()
+                    .nutrition(1).saturationModifier(0.1f)
+                    .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 200, 0), 0.8f)
+                    .build())));
 
     // ---- Pêche : objets
     public static final DeferredItem<FilletKnifeItem> FILLET_KNIFE = ITEMS.register("fillet_knife",

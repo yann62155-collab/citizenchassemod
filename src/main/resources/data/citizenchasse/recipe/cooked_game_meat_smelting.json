@@ -1,2 +1,0 @@
-{ "type": "minecraft:smelting", "category": "food", "ingredient": { "item": "citizenchasse:raw_game_meat" },
-  "result": { "id": "citizenchasse:cooked_game_meat" }, "experience": 0.35, "cookingtime": 200 }

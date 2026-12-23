@@ -44,6 +44,19 @@ public class CitizenChasse {
         // Poulet cuit : bof, 3 cuisses
         event.modify(Items.COOKED_CHICKEN, b -> b.set(DataComponents.FOOD,
                 new net.minecraft.world.food.FoodProperties.Builder().nutrition(6).saturationModifier(0.4f).build()));
+
+        // Porc, poulet et lapin crus : intoxication
+        event.modify(Items.PORKCHOP, b -> b.set(DataComponents.FOOD, rawWhite(3, 0.3f)));
+        event.modify(Items.CHICKEN, b -> b.set(DataComponents.FOOD, rawWhite(2, 0.3f)));
+        event.modify(Items.RABBIT, b -> b.set(DataComponents.FOOD, rawWhite(3, 0.3f)));
+    }
+
+    private static net.minecraft.world.food.FoodProperties rawWhite(int nutrition, float saturation) {
+        return new net.minecraft.world.food.FoodProperties.Builder()
+                .nutrition(nutrition).saturationModifier(saturation)
+                .effect(() -> new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 120, 0), 0.8f)
+                .effect(() -> new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.HUNGER, 600, 0), 1.0f)
+                .build();
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
@@ -58,10 +71,13 @@ public class CitizenChasse {
             event.accept(ModRegistry.FISH_TABLE_ITEM.get());
             event.accept(ModRegistry.ROD_HOLDER_SMALL_ITEM.get());
             event.accept(ModRegistry.ROD_HOLDER_LARGE_ITEM.get());
+            event.accept(ModRegistry.WOOD_GRILL_ITEM.get());
+            event.accept(ModRegistry.WOOD_OVEN_ITEM.get());
         } else if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(ModRegistry.RAW_GAME_MEAT.get());
             event.accept(ModRegistry.COOKED_GAME_MEAT.get());
             event.accept(ModRegistry.OFFAL.get());
+            event.accept(ModRegistry.BURNT_MEAT.get());
             event.accept(ModRegistry.RAW_COD_FILLET.get());
             event.accept(ModRegistry.COOKED_COD_FILLET.get());
             event.accept(ModRegistry.RAW_SALMON_FILLET.get());

@@ -17,6 +17,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import fr.citizen.chasse.cooking.CookingLogic;
+import fr.citizen.chasse.cooking.Doneness;
+import net.minecraft.ChatFormatting;
 
 @EventBusSubscriber(modid = CitizenChasse.MODID, value = Dist.CLIENT)
 public final class ClientEvents {
@@ -54,4 +58,16 @@ public final class ClientEvents {
     }
 
     private ClientEvents() {}
+
+    /** Cuisson et bonus affichés au survol d'une viande cuite. */
+    @SubscribeEvent
+    public static void onTooltip(ItemTooltipEvent event) {
+        Doneness d = CookingLogic.doneness(event.getItemStack());
+        if (d == null) return;
+        event.getToolTip().add(Component.translatable("tooltip.citizenchasse.doneness",
+                CookingLogic.stageName(d.ordinal())).withStyle(ChatFormatting.GRAY));
+        Component effect = Component.translatable(d.bonus.value().getDescriptionId());
+        event.getToolTip().add(Component.translatable("tooltip.citizenchasse.bonus", effect,
+                String.format("%d:%02d", d.bonusTicks / 1200, (d.bonusTicks / 20) % 60)).withStyle(ChatFormatting.BLUE));
+    }
 }
