@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "citizenchasse:offal"
+    }
+  ],
+  "result": {
+    "id": "citizenchasse:fish_bait",
+    "count": 4
+  }
+}

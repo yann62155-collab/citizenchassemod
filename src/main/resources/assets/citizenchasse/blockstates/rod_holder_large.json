@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "citizenchasse:block/rod_holder_large"
+    },
+    "facing=east": {
+      "model": "citizenchasse:block/rod_holder_large",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "citizenchasse:block/rod_holder_large",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "citizenchasse:block/rod_holder_large",
+      "y": 270
+    }
+  }
+}

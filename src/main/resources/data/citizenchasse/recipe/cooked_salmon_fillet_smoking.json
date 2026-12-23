@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "citizenchasse:raw_salmon_fillet"
+  },
+  "result": {
+    "id": "citizenchasse:cooked_salmon_fillet"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}
